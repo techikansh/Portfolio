@@ -1,7 +1,24 @@
-import Portfolio from "./components/Portfolio";
+import type { Metadata } from "next";
+import { getDict } from "./i18n";
+import Site from "./ui/Site";
 
-export default function Home() {
-  return (
-    <Portfolio />
-  );
+const meta = getDict("en").meta;
+
+export const metadata: Metadata = {
+  title: meta.title,
+  description: meta.description,
+  openGraph: {
+    type: "profile",
+    title: meta.title,
+    description: meta.description,
+    locale: meta.ogLocale,
+    firstName: "Devansh",
+    lastName: "Kumar",
+  },
+  twitter: { card: "summary", title: meta.title, description: meta.description },
+  alternates: { canonical: "/", languages: { en: "/", de: "/de", "x-default": "/" } },
+};
+
+export default function Page() {
+  return <Site locale="en" />;
 }
